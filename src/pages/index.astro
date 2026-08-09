@@ -88,11 +88,15 @@ const focus = [
             data-hero
             style="transition-delay: 280ms;"
           >
-            <figure class="relative aspect-[3/4] w-full">
+            <figure
+              class="portrait-glitch relative aspect-[3/4] w-full"
+              data-portrait-glitch
+              style="--portrait: url('/images/portrait.png?v=30')"
+            >
               <img
                 src="/images/portrait.png?v=30"
                 alt="Ildar Timerbaev"
-                class="absolute inset-0 h-full w-full object-contain object-center"
+                class="portrait-glitch__img absolute inset-0 h-full w-full object-contain object-center"
                 width="2048"
                 height="3072"
                 loading="eager"
@@ -298,4 +302,6 @@ const focus = [
       </div>
     </footer>
   </main>
+
+  <script src="../scripts/portrait-glitch.ts"></script>
 </BaseLayout>

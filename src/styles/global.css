@@ -227,3 +227,190 @@
     }
   }
 }
+
+/* Portrait cyberpunk interference — bursts via .is-glitching */
+.portrait-glitch {
+  isolation: isolate;
+}
+
+.portrait-glitch::before,
+.portrait-glitch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--portrait) center / contain no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity, clip-path;
+}
+
+.portrait-glitch::after {
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 0.22) 0 1px,
+      transparent 1px 3px
+    ),
+    var(--portrait);
+  background-size: auto, contain;
+  background-position: center, center;
+  background-repeat: repeat, no-repeat;
+}
+
+.portrait-glitch.is-glitching .portrait-glitch__img {
+  animation: portrait-glitch-main 820ms steps(2, jump-none) both;
+}
+
+.portrait-glitch.is-glitching::before {
+  animation: portrait-glitch-slice-a 820ms steps(2, jump-none) both;
+  filter: grayscale(1) contrast(1.35) brightness(1.05);
+}
+
+.portrait-glitch.is-glitching::after {
+  animation: portrait-glitch-slice-b 820ms steps(2, jump-none) both;
+  filter: grayscale(1) contrast(1.5) invert(0.06);
+}
+
+@keyframes portrait-glitch-main {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    filter: none;
+  }
+  10% {
+    transform: translate3d(-2px, 1px, 0);
+    filter: contrast(1.12);
+  }
+  22% {
+    transform: translate3d(3px, -1px, 0) skewX(-0.8deg);
+    filter: brightness(1.06) contrast(1.1);
+  }
+  38% {
+    transform: translate3d(-2px, 2px, 0);
+    filter: contrast(1.18);
+  }
+  54% {
+    transform: translate3d(2px, -1px, 0);
+    filter: brightness(1.04);
+  }
+  70% {
+    transform: translate3d(-1px, 1px, 0);
+    filter: contrast(1.08);
+  }
+  86% {
+    transform: translate3d(1px, 0, 0);
+    filter: none;
+  }
+}
+
+/* Small clipped squares only — never full-frame while visible */
+@keyframes portrait-glitch-slice-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+    clip-path: inset(12% 58% 72% 14%);
+  }
+  8% {
+    transform: translate3d(4px, -1px, 0);
+    opacity: 0.8;
+    clip-path: inset(10% 62% 74% 12%);
+  }
+  18% {
+    transform: translate3d(-5px, 2px, 0);
+    opacity: 0.75;
+    clip-path: inset(28% 18% 54% 52%);
+  }
+  30% {
+    transform: translate3d(6px, 0, 0);
+    opacity: 0.85;
+    clip-path: inset(48% 48% 34% 20%);
+  }
+  42% {
+    transform: translate3d(-4px, 1px, 0);
+    opacity: 0.7;
+    clip-path: inset(16% 28% 66% 48%);
+  }
+  54% {
+    transform: translate3d(5px, -2px, 0);
+    opacity: 0.8;
+    clip-path: inset(62% 22% 18% 48%);
+  }
+  66% {
+    transform: translate3d(-3px, 1px, 0);
+    opacity: 0.65;
+    clip-path: inset(38% 58% 42% 16%);
+  }
+  78% {
+    transform: translate3d(4px, 0, 0);
+    opacity: 0.7;
+    clip-path: inset(72% 42% 10% 28%);
+  }
+  90% {
+    transform: translate3d(-2px, 1px, 0);
+    opacity: 0.4;
+    clip-path: inset(22% 44% 60% 32%);
+  }
+}
+
+@keyframes portrait-glitch-slice-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+    clip-path: inset(58% 16% 24% 54%);
+  }
+  10% {
+    transform: translate3d(-4px, 1px, 0);
+    opacity: 0.75;
+    clip-path: inset(56% 14% 26% 56%);
+  }
+  22% {
+    transform: translate3d(5px, -2px, 0);
+    opacity: 0.8;
+    clip-path: inset(8% 24% 72% 50%);
+  }
+  34% {
+    transform: translate3d(-6px, 0, 0);
+    opacity: 0.7;
+    clip-path: inset(34% 52% 48% 18%);
+  }
+  46% {
+    transform: translate3d(3px, 2px, 0);
+    opacity: 0.85;
+    clip-path: inset(68% 46% 12% 24%);
+  }
+  58% {
+    transform: translate3d(-5px, -1px, 0);
+    opacity: 0.7;
+    clip-path: inset(20% 56% 58% 20%);
+  }
+  70% {
+    transform: translate3d(4px, 1px, 0);
+    opacity: 0.75;
+    clip-path: inset(44% 20% 38% 54%);
+  }
+  82% {
+    transform: translate3d(-3px, 0, 0);
+    opacity: 0.55;
+    clip-path: inset(14% 40% 68% 36%);
+  }
+  92% {
+    transform: translate3d(2px, 1px, 0);
+    opacity: 0.35;
+    clip-path: inset(52% 30% 30% 42%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-glitch.is-glitching .portrait-glitch__img,
+  .portrait-glitch.is-glitching::before,
+  .portrait-glitch.is-glitching::after {
+    animation: none !important;
+  }
+
+  .portrait-glitch::before,
+  .portrait-glitch::after {
+    display: none;
+  }
+}
