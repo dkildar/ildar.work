@@ -1,17 +1,301 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteNav from "../components/SiteNav.astro";
 
+const practice = [
+  {
+    year: "24",
+    range: "2024-now",
+    role: "Lead Software Engineer",
+    detail: "Frontend Team Lead",
+    org: "TextBack",
+    note: "Product platforms, AI-assisted engineering workflows, CI/CD, Playwright QA, mentoring.",
+  },
+  {
+    year: "20",
+    range: "2020-2024",
+    role: "Senior Software Engineer",
+    detail: "Distributed systems",
+    org: "Piano",
+    note: "Kotlin, Spring Boot, Angular, TypeScript. Features for 100k+ users, end to end.",
+  },
+  {
+    year: "16",
+    range: "2016-2020",
+    role: "Software Engineer",
+    detail: "Full-stack delivery",
+    org: "Salesbeat, Stratolab, NasheDelo, freelance",
+    note: "10+ products from scratch. Legacy migrations, WebSockets, automated tests.",
+  },
+];
+
+const focus = [
+  { label: "Building", title: "RetraceKit", href: "https://retracekit.cloud", body: "Issue-centric error tracking for JS/TS. Own product, live." },
+  { label: "Day job", title: "TextBack", href: null, body: "Frontend and platform leadership. Architecture that keeps teams fast." },
+  { label: "Next", title: "Notes", href: null, body: "Essays on systems, frontend craft, and shipping. Coming here." },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <SiteNav />
+
+  <main id="top">
+    <!-- HERO -->
+    <section
+      class="relative min-h-dvh overflow-hidden px-5 pb-20 pt-32 md:px-10 md:pb-28 md:pt-40 lg:px-12"
+      aria-label="Introduction"
+    >
+      <div class="relative mx-auto max-w-[80rem]">
+        <p
+          class="reveal-ghost pointer-events-none absolute inset-x-0 top-[12%] z-0 select-none font-medium leading-none tracking-[-0.08em] text-ink/[0.04]"
+          data-hero
+          style="transition-delay: 200ms; font-size: clamp(5rem, 18vw, 14rem);"
+          aria-hidden="true"
+        >
+          ENGINEER
+        </p>
+
+        <div class="relative z-10 grid items-center gap-16 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+          <div class="lg:col-span-7">
+            <h1 class="max-w-[10ch] text-[clamp(3.25rem,10vw,7rem)] font-medium leading-[0.86] tracking-[-0.055em]">
+              <span class="line-mask" data-hero style="transition-delay: 80ms;">
+                <span>Ildar</span>
+              </span>
+              <span class="line-mask" data-hero style="transition-delay: 180ms;">
+                <span>Timerbaev</span>
+              </span>
+            </h1>
+
+            <p
+              class="reveal mt-10 max-w-[32ch] text-lg leading-relaxed text-ink/75 md:mt-12 md:text-xl"
+              data-hero
+              style="transition-delay: 320ms;"
+            >
+              Lead software engineer. Platforms, frontend systems, products I own.
+            </p>
+
+            <p
+              class="reveal mt-10 font-mono text-[12px] tracking-tight text-mute md:mt-12"
+              data-hero
+              style="transition-delay: 420ms;"
+            >
+              Batumi / TextBack / RetraceKit
+            </p>
+          </div>
+
+          <div
+            class="reveal-rise mx-auto w-full max-w-[20rem] lg:col-span-5 lg:mx-0 lg:max-w-[24rem] lg:justify-self-end"
+            data-hero
+            style="transition-delay: 280ms;"
+          >
+            <figure class="relative aspect-[3/4] w-full">
+              <img
+                src="/images/portrait.png?v=30"
+                alt="Ildar Timerbaev"
+                class="absolute inset-0 h-full w-full object-contain object-center"
+                width="2048"
+                height="3072"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </figure>
+          </div>
+        </div>
+
+        <div class="mt-20 md:mt-28">
+          <div
+            class="reveal-line h-px w-full bg-ink"
+            data-hero
+            style="transition-delay: 520ms;"
+          ></div>
+          <p
+            class="reveal mt-6 flex flex-col gap-3 text-sm md:mt-8 md:flex-row md:items-baseline md:justify-between md:gap-12"
+            data-hero
+            style="transition-delay: 620ms;"
+          >
+            <span class="font-medium tracking-tight">TypeScript, Kotlin, React, Spring, Postgres</span>
+            <span class="text-mute">10 years shipping full-stack product software</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="px-5 py-32 md:px-10 md:py-40 lg:px-12">
+      <div class="mx-auto max-w-[80rem]">
+        <h2 class="reveal max-w-[16ch] text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.04em]">
+          Right now I build systems and own one product.
+        </h2>
+
+        <ul class="reveal-group mt-20 md:mt-28">
+          {
+            focus.map((item, i) => (
+              <li class="stagger-child border-t border-line" data-stagger data-delay={String(100 + i * 110)}>
+                <div class="grid gap-4 py-12 md:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1.35fr)] md:items-baseline md:gap-14 md:py-16">
+                  <p class="text-sm text-mute">{item.label}</p>
+                  <p class="text-2xl font-medium tracking-tight md:text-3xl">
+                    {item.href ? (
+                      <a href={item.href} class="hover:opacity-100" target="_blank" rel="noreferrer">
+                        {item.title}
+                      </a>
+                    ) : (
+                      item.title
+                    )}
+                  </p>
+                  <p class="max-w-xl text-ink/70 leading-relaxed">{item.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- RETRACEKIT -->
+    <section id="retracekit" class="bg-ink px-5 py-32 text-paper md:px-10 md:py-40 lg:px-12">
+      <div class="mx-auto max-w-[80rem]">
+        <div class="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-20">
+          <div class="max-w-xl">
+            <h2 class="reveal-clip text-[clamp(2.75rem,8vw,6rem)] font-medium leading-[0.92] tracking-[-0.05em]">
+              RetraceKit
+            </h2>
+            <p class="reveal reveal-delay-2 mt-8 text-lg leading-relaxed text-paper/70 md:text-xl">
+              Related crashes become one incident. Triage once, not five tickets. ~2&nbsp;KB SDK.
+            </p>
+            <p class="reveal reveal-delay-3 mt-5 text-sm text-paper/45">
+              Spring Boot, Kotlin, Astro, SolidJS. Solo build, live on Product Hunt.
+            </p>
+            <a
+              href="https://retracekit.cloud"
+              class="reveal reveal-delay-4 mt-12 inline-flex items-center gap-3 border border-paper px-5 py-3 text-sm no-underline transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 active:scale-[0.98]"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open retracekit.cloud
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <p
+            class="reveal-rise select-none font-mono text-[clamp(1.25rem,3.5vw,2.25rem)] leading-[1.35] tracking-tight text-paper/25 lg:pt-4 lg:text-right"
+            aria-hidden="true"
+          >
+            error → issue<br />
+            issue → incident<br />
+            incident → done
+          </p>
+        </div>
+
+        <div class="reveal reveal-delay-3 mt-20 overflow-hidden border border-paper/15 md:mt-28">
+          <img
+            src="/images/retracekit.png"
+            alt="RetraceKit dashboard showing grouped incidents"
+            class="aspect-[16/9] w-full object-cover object-top grayscale contrast-[1.08]"
+            width="1600"
+            height="900"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- PATH -->
+    <section id="path" class="px-5 py-32 md:px-10 md:py-40 lg:px-12">
+      <div class="mx-auto max-w-[80rem]">
+        <h2 class="reveal text-[clamp(2rem,5vw,3.5rem)] font-medium tracking-[-0.04em]">
+          Path
+        </h2>
+
+        <div class="reveal-group mt-16 flex snap-x snap-mandatory gap-0 overflow-x-auto border-y border-ink md:mt-24">
+          {
+            practice.map((item, i) => (
+              <article
+                class="stagger-child w-[min(85vw,24rem)] shrink-0 snap-start border-r border-line px-6 py-14 last:border-r-0 md:w-[min(42vw,26rem)] md:px-10 md:py-20"
+                data-stagger
+                data-delay={String(120 + i * 140)}
+              >
+                <p
+                  class="font-medium leading-none tracking-[-0.06em] text-ink/10"
+                  style="font-size: clamp(4rem, 12vw, 7rem);"
+                  aria-hidden="true"
+                >
+                  ’{item.year}
+                </p>
+                <p class="mt-8 font-mono text-[12px] tracking-tight text-mute">{item.range}</p>
+                <h3 class="mt-4 text-xl font-medium tracking-tight md:text-2xl">{item.role}</h3>
+                <p class="mt-2 text-sm text-mute">{item.detail}</p>
+                <p class="mt-6 font-medium tracking-tight">{item.org}</p>
+                <p class="mt-5 text-sm leading-relaxed text-ink/65">{item.note}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <p class="reveal reveal-delay-2 mt-12 flex flex-col gap-3 text-sm text-mute md:flex-row md:items-center md:justify-between">
+          <span>B.S. Computer Science, Kazan Federal University, 2014-2018</span>
+          <a
+            href="https://linkedin.com/in/ildar-timerbaev"
+            class="text-ink hover:opacity-100"
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn profile ↗
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="desk" class="border-t border-ink px-5 py-32 md:px-10 md:py-44 lg:px-12">
+      <div class="mx-auto max-w-[80rem]">
+        <h2 class="reveal text-[clamp(2.5rem,7vw,5rem)] font-medium leading-[0.95] tracking-[-0.045em]">
+          Clear work.<br />Clear contact.
+        </h2>
+
+        <div class="mt-14 grid gap-14 md:mt-20 md:grid-cols-[1fr_1fr] md:gap-24">
+          <p class="reveal max-w-md text-lg leading-relaxed text-ink/75 md:text-xl">
+            Profile, writing surface, and a small exhibit of things I ship. No growth loops.
+            If the work fits, write.
+          </p>
+
+          <div class="reveal-group space-y-5">
+            <a
+              href="mailto:i.timerbaev@icloud.com"
+              class="stagger-child block border border-ink bg-ink px-6 py-5 text-lg text-paper no-underline transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 active:scale-[0.99]"
+              data-stagger
+              data-delay="80"
+            >
+              i.timerbaev@icloud.com
+            </a>
+            <a
+              href="https://linkedin.com/in/ildar-timerbaev"
+              class="stagger-child block border border-ink px-6 py-5 text-lg no-underline hover:opacity-100"
+              data-stagger
+              data-delay="160"
+              target="_blank"
+              rel="noreferrer"
+            >
+              linkedin.com/in/ildar-timerbaev
+            </a>
+            <a
+              href="https://retracekit.cloud"
+              class="stagger-child block border border-ink px-6 py-5 text-lg no-underline hover:opacity-100"
+              data-stagger
+              data-delay="240"
+              target="_blank"
+              rel="noreferrer"
+            >
+              retracekit.cloud
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="px-5 py-12 md:px-10 lg:px-12">
+      <div class="mx-auto max-w-[80rem]">
+        <p class="text-sm text-mute">© {new Date().getFullYear()} Ildar Timerbaev, Batumi</p>
+      </div>
+    </footer>
+  </main>
+</BaseLayout>
