@@ -18,6 +18,18 @@
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
+@layer theme {
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-paper: #111111;
+      --color-ink: #f5f5f5;
+      --color-mute: #8c8c8c;
+      --color-line: rgb(245 245 245 / 0.14);
+      --color-soft: #1b1b1b;
+    }
+  }
+}
+
 @layer base {
   *,
   *::before,
@@ -26,6 +38,7 @@
   }
 
   html {
+    color-scheme: light dark;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -255,6 +268,18 @@
   background-size: auto, contain;
   background-position: center, center;
   background-repeat: repeat, no-repeat;
+}
+
+@media (prefers-color-scheme: dark) {
+  .portrait-glitch::after {
+    background-image:
+      repeating-linear-gradient(
+        to bottom,
+        rgb(255 255 255 / 0.18) 0 1px,
+        transparent 1px 3px
+      ),
+      var(--portrait);
+  }
 }
 
 .portrait-glitch.is-glitching .portrait-glitch__img {
