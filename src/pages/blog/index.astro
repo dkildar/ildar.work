@@ -1,0 +1,91 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteNav from "../../components/SiteNav.astro";
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+---
+
+<BaseLayout title="Blog — Ildar Timerbaev" description="Notes and writing.">
+  <SiteNav />
+
+  <main id="top" class="px-5 pb-32 pt-32 md:px-10 md:pb-40 md:pt-40 lg:px-12">
+    <div class="mx-auto max-w-[80rem]">
+      <h1
+        class="reveal text-[clamp(2.75rem,8vw,5.5rem)] font-medium leading-[0.92] tracking-[-0.05em]"
+        data-hero
+      >
+        Blog
+      </h1>
+      <p
+        class="reveal mt-6 max-w-[36ch] text-lg text-ink/70 md:mt-8"
+        data-hero
+        style="transition-delay: 120ms;"
+      >
+        Notes, experiments, and things worth writing down.
+      </p>
+
+      <ul class="reveal-group mt-16 space-y-10 border-t border-ink pt-12 md:mt-24 md:space-y-14 md:pt-16">
+        {
+          posts.map((post, i) => (
+            <li
+              class="stagger-child border-b border-line pb-10 md:pb-14"
+              data-stagger
+              data-delay={String(80 + i * 110)}
+            >
+              <a
+                href={`/blog/${post.id}`}
+                class="group grid gap-6 no-underline hover:opacity-100 sm:grid-cols-[15rem_minmax(0,1fr)] sm:gap-8 md:grid-cols-[18rem_minmax(0,1fr)_auto] md:items-start md:gap-12"
+              >
+                <div class="overflow-hidden border border-line">
+                  <img
+                    src={post.data.cover}
+                    alt=""
+                    class="aspect-[1024/615] w-full object-cover object-top grayscale contrast-[1.08] transition-[filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:grayscale-0 group-hover:contrast-100"
+                    width="1024"
+                    height="615"
+                    loading={i === 0 ? "eager" : "lazy"}
+                  />
+                </div>
+
+                <div class="min-w-0">
+                  <time
+                    class="font-mono text-[12px] tracking-tight text-mute"
+                    datetime={post.data.pubDate.toISOString()}
+                  >
+                    {formatDate(post.data.pubDate)}
+                  </time>
+
+                  <h2 class="mt-3 max-w-[20ch] text-[clamp(1.35rem,2.8vw,2rem)] font-medium leading-[1.1] tracking-[-0.035em]">
+                    {post.data.title}
+                  </h2>
+
+                  <p class="mt-4 max-w-xl text-sm leading-relaxed text-ink/70 md:text-base">
+                    {post.data.description}
+                  </p>
+                </div>
+
+                <span
+                  class="inline-flex shrink-0 items-center gap-3 self-start border border-ink px-5 py-3 text-sm transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-active:scale-[0.98] sm:col-start-2 md:col-start-auto md:mt-1"
+                >
+                  Read article
+                  <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </main>
+</BaseLayout>

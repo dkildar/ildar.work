@@ -73,6 +73,66 @@
   }
 }
 
+@layer base {
+  .article-body {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: color-mix(in srgb, var(--color-ink) 78%, transparent);
+  }
+
+  .article-body > * + * {
+    margin-top: 1.25em;
+  }
+
+  .article-body :where(h2, h3) {
+    color: var(--color-ink);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-top: 2em;
+  }
+
+  .article-body h2 {
+    font-size: 1.5rem;
+  }
+
+  .article-body h3 {
+    font-size: 1.25rem;
+  }
+
+  .article-body :where(ul, ol) {
+    padding-left: 1.25em;
+  }
+
+  .article-body :where(li + li) {
+    margin-top: 0.4em;
+  }
+
+  .article-body a {
+    text-decoration: underline;
+  }
+
+  .article-body :where(code) {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+
+  .article-body :where(pre) {
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    padding: 1rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .article-body :where(blockquote) {
+    border-left: 1px solid var(--color-ink);
+    padding-left: 1.25em;
+    color: var(--color-mute);
+  }
+}
+
 @layer utilities {
   .font-mono {
     font-family: var(--font-mono);

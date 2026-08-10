@@ -1,0 +1,245 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteNav from "../../components/SiteNav.astro";
+import type { CollectionEntry } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const site = Astro.site?.origin ?? "https://ildar.work";
+const shareUrl = new URL(`/blog/${post.id}/`, site).href;
+const shareTitle = post.data.title;
+const shareDescription = post.data.description;
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+---
+
+<BaseLayout
+  title={`${post.data.title} — Ildar Timerbaev`}
+  description={post.data.description}
+  image={post.data.cover}
+  canonical={shareUrl}
+  type="article"
+>
+  <SiteNav />
+
+  <main id="top" class="px-5 pb-32 pt-32 md:px-10 md:pb-40 md:pt-40 lg:px-12">
+    <article class="mx-auto max-w-[52rem]">
+      <p class="reveal" data-hero>
+        <a
+          href="/blog"
+          class="font-mono text-[12px] tracking-tight text-mute no-underline hover:text-ink hover:opacity-100"
+        >
+          ← Blog
+        </a>
+      </p>
+
+      <header class="mt-10 md:mt-14">
+        <div
+          class="reveal flex flex-wrap items-center justify-between gap-4"
+          data-hero
+          style="transition-delay: 80ms;"
+        >
+          <time
+            class="font-mono text-[12px] tracking-tight text-mute"
+            datetime={post.data.pubDate.toISOString()}
+          >
+            {formatDate(post.data.pubDate)}
+          </time>
+
+          <div
+            class="flex items-center gap-1"
+            aria-label="Share"
+            data-share
+            data-url={shareUrl}
+            data-title={shareTitle}
+            data-description={shareDescription}
+          >
+            <a
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
+              class="grid h-9 w-9 place-items-center text-mute no-underline hover:text-ink hover:opacity-100"
+              data-share-network="linkedin"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on LinkedIn"
+            >
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.78C.8 0 0 .77 0 1.73v20.54C0 23.23.8 24 1.78 24h20.44c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
+                ></path>
+              </svg>
+            </a>
+            <a
+              href={`https://x.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareTitle)}`}
+              class="grid h-9 w-9 place-items-center text-mute no-underline hover:text-ink hover:opacity-100"
+              data-share-network="x"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on X"
+            >
+              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M18.9 2H22l-6.78 7.75L23.25 22h-6.56l-5.14-6.72L5.7 22H2.58l7.25-8.28L.75 2h6.72l4.64 6.15L18.9 2zm-1.15 18h1.82L6.4 3.9H4.45L17.75 20z"
+                ></path>
+              </svg>
+            </a>
+            <a
+              href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
+              class="grid h-9 w-9 place-items-center text-mute no-underline hover:text-ink hover:opacity-100"
+              data-share-network="facebook"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on Facebook"
+            >
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M22.68 0H1.32A1.32 1.32 0 0 0 0 1.32v21.36A1.32 1.32 0 0 0 1.32 24h11.5v-9.29H9.69v-3.63h3.13V8.41c0-3.1 1.89-4.79 4.66-4.79 1.32 0 2.47.1 2.8.14v3.24h-1.92c-1.5 0-1.8.72-1.8 1.76v2.31h3.6l-.47 3.63h-3.13V24h6.12A1.32 1.32 0 0 0 24 22.68V1.32A1.32 1.32 0 0 0 22.68 0z"
+                ></path>
+              </svg>
+            </a>
+            <button
+              type="button"
+              id="copy-link"
+              class="grid h-9 w-9 place-items-center text-mute hover:text-ink hover:opacity-100"
+              data-url={shareUrl}
+              aria-label="Copy link"
+            >
+              <svg
+                data-icon="link"
+                viewBox="0 0 24 24"
+                class="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.7 5.23M14 11a5 5 0 0 0-7.07 0L4.8 13.12a5 5 0 1 0 7.07 7.07l1.42-1.41"
+                ></path>
+              </svg>
+              <svg
+                data-icon="check"
+                viewBox="0 0 24 24"
+                class="hidden h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 9.5 17 19 7.5"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <h1
+          class="reveal mt-5 text-[clamp(2.25rem,6vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.04em]"
+          data-hero
+          style="transition-delay: 140ms;"
+        >
+          {post.data.title}
+        </h1>
+        <p
+          class="reveal mt-6 text-lg leading-relaxed text-ink/70"
+          data-hero
+          style="transition-delay: 220ms;"
+        >
+          {post.data.description}
+        </p>
+      </header>
+
+      <div
+        class="reveal mt-10 overflow-hidden border border-line md:mt-12"
+        data-hero
+        style="transition-delay: 280ms;"
+      >
+        <img
+          src={post.data.cover}
+          alt={post.data.title}
+          class="aspect-[1024/615] w-full object-cover object-top"
+          width="1024"
+          height="615"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+
+      <div
+        class="article-body reveal mt-12 border-t border-line pt-12 md:mt-14 md:pt-14"
+        data-hero
+        style="transition-delay: 340ms;"
+      >
+        <Content />
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const root = document.querySelector("[data-share]");
+    const canonical = root?.getAttribute("data-url") ?? window.location.href;
+    const title = root?.getAttribute("data-title") ?? document.title;
+    const description = root?.getAttribute("data-description") ?? "";
+
+    const linkedIn = root?.querySelector('[data-share-network="linkedin"]');
+    if (linkedIn instanceof HTMLAnchorElement) {
+      // Prefill compose with title + URL; LinkedIn also scrapes OG for the card.
+      const text = [title, description, canonical].filter(Boolean).join("\n\n");
+      linkedIn.href = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(text)}`;
+    }
+
+    const x = root?.querySelector('[data-share-network="x"]');
+    if (x instanceof HTMLAnchorElement) {
+      x.href = `https://x.com/intent/tweet?url=${encodeURIComponent(canonical)}&text=${encodeURIComponent(title)}`;
+    }
+
+    const facebook = root?.querySelector('[data-share-network="facebook"]');
+    if (facebook instanceof HTMLAnchorElement) {
+      facebook.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(canonical)}`;
+    }
+
+    const button = document.getElementById("copy-link");
+    const linkIcon = button?.querySelector('[data-icon="link"]');
+    const checkIcon = button?.querySelector('[data-icon="check"]');
+    let resetTimer = 0;
+
+    button?.addEventListener("click", async () => {
+      const url = button.getAttribute("data-url") ?? canonical;
+      try {
+        await navigator.clipboard.writeText(url);
+        linkIcon?.classList.add("hidden");
+        checkIcon?.classList.remove("hidden");
+        button.setAttribute("aria-label", "Link copied");
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          linkIcon?.classList.remove("hidden");
+          checkIcon?.classList.add("hidden");
+          button.setAttribute("aria-label", "Copy link");
+        }, 1800);
+      } catch {
+        button.setAttribute("aria-label", "Copy failed");
+      }
+    });
+  </script>
+</BaseLayout>
