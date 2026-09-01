@@ -29,9 +29,70 @@ const practice = [
   },
 ];
 
+type Product = {
+  id: string;
+  title: string;
+  href: string;
+  body: string;
+  pitch: string;
+  stack?: string;
+  aside?: string;
+  image: string;
+  alt: string;
+  cta: string;
+};
+
+const products: Product[] = [
+  {
+    id: "retracekit",
+    title: "RetraceKit",
+    href: "https://retracekit.cloud",
+    body: "Issue-centric error tracking for JS/TS. Own product, live.",
+    pitch: "Related crashes become one incident. Triage once, not five tickets. ~2\u00a0KB SDK.",
+    stack: "Spring Boot, Kotlin, Astro, SolidJS. Solo build.",
+    aside: "error → issue<br />issue → incident<br />incident → done",
+    image: "/images/retracekit.png?v=2",
+    alt: "RetraceKit - one incident for every runtime outage",
+    cta: "Open retracekit.cloud",
+  },
+  {
+    id: "mcphub",
+    title: "MCPHub",
+    href: "https://mcphub.space",
+    body: "Catalog of MCP servers and editorial stacks for agent workflows. Own product, live.",
+    pitch: "Search servers, open a collection, install the stack. Built for Cursor, Claude, and VS Code.",
+    image: "/images/mcphub.png",
+    alt: "MCPHub - discover MCP servers",
+    cta: "Open mcphub.space",
+  },
+  {
+    id: "formatly",
+    title: "Formatly",
+    href: "https://formatly.space",
+    body: "Image converters and developer tools that run in the browser. Own product, live.",
+    pitch: "HEIC to JPG, PNG to WebP, JSON to YAML. Files stay on the device. Nothing uploaded.",
+    image: "/images/formatly.png",
+    alt: "Formatly - free converters and developer tools",
+    cta: "Open formatly.space",
+  },
+];
+
+const featured = products[0];
+const rest = products.slice(1);
+
 const focus = [
-  { label: "Building", title: "RetraceKit", href: "https://retracekit.cloud", body: "Issue-centric error tracking for JS/TS. Own product, live." },
-  { label: "Day job", title: "TextBack", href: null, body: "Frontend and platform leadership. Architecture that keeps teams fast." },
+  ...products.map((item) => ({
+    label: "Building",
+    title: item.title,
+    href: item.href,
+    body: item.body,
+  })),
+  {
+    label: "Day job",
+    title: "TextBack",
+    href: null,
+    body: "Frontend and platform leadership. Architecture that keeps teams fast.",
+  },
 ];
 ---
 
@@ -155,50 +216,91 @@ const focus = [
     </section>
 
     <!-- RETRACEKIT -->
-    <section id="retracekit" class="bg-ink px-5 py-32 text-paper md:px-10 md:py-40 lg:px-12">
+    <section id={featured.id} class="bg-ink px-5 py-32 text-paper md:px-10 md:py-40 lg:px-12">
       <div class="mx-auto max-w-[80rem]">
         <div class="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-20">
           <div class="max-w-xl">
             <h2 class="reveal-clip text-[clamp(2.75rem,8vw,6rem)] font-medium leading-[0.92] tracking-[-0.05em]">
-              RetraceKit
+              {featured.title}
             </h2>
             <p class="reveal reveal-delay-2 mt-8 text-lg leading-relaxed text-paper/70 md:text-xl">
-              Related crashes become one incident. Triage once, not five tickets. ~2&nbsp;KB SDK.
+              {featured.pitch}
             </p>
-            <p class="reveal reveal-delay-3 mt-5 text-sm text-paper/45">
-              Spring Boot, Kotlin, Astro, SolidJS. Solo build.
-            </p>
+            {featured.stack && (
+              <p class="reveal reveal-delay-3 mt-5 text-sm text-paper/45">
+                {featured.stack}
+              </p>
+            )}
             <a
-              href="https://retracekit.cloud"
+              href={featured.href}
               class="reveal reveal-delay-4 mt-12 inline-flex items-center gap-3 border border-paper px-5 py-3 text-sm no-underline transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 active:scale-[0.98]"
               target="_blank"
               rel="noreferrer"
             >
-              Open retracekit.cloud
+              {featured.cta}
               <span aria-hidden="true">↗</span>
             </a>
           </div>
 
-          <p
-            class="reveal-rise select-none font-mono text-[clamp(1.25rem,3.5vw,2.25rem)] leading-[1.35] tracking-tight text-paper/25 lg:pt-4 lg:text-right"
-            aria-hidden="true"
-          >
-            error → issue<br />
-            issue → incident<br />
-            incident → done
-          </p>
+          {featured.aside && (
+            <p
+              class="reveal-rise select-none font-mono text-[clamp(1.25rem,3.5vw,2.25rem)] leading-[1.35] tracking-tight text-paper/25 lg:pt-4 lg:text-right"
+              aria-hidden="true"
+              set:html={featured.aside}
+            />
+          )}
         </div>
 
         <div class="reveal reveal-delay-3 group mt-20 overflow-hidden border border-paper/15 md:mt-28">
           <img
-            src="/images/retracekit.png?v=2"
-            alt="RetraceKit — one incident for every runtime outage"
+            src={featured.image}
+            alt={featured.alt}
             class="aspect-[1024/615] w-full object-cover object-top grayscale contrast-[1.08] transition-[filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:grayscale-0 group-hover:contrast-100"
             width="1024"
             height="615"
             loading="lazy"
           />
         </div>
+      </div>
+    </section>
+
+    <!-- MCPHUB / FORMATLY -->
+    <section class="px-5 py-32 md:px-10 md:pt-40 lg:px-12">
+      <div class="reveal-group mx-auto grid max-w-[80rem] gap-24 lg:grid-cols-2 lg:gap-16">
+        {
+          rest.map((item, i) => (
+            <article
+              id={item.id}
+              class="stagger-child"
+              data-stagger
+              data-delay={String(80 + i * 120)}
+            >
+              <h2 class="text-[clamp(2rem,5vw,3.25rem)] font-medium leading-[0.95] tracking-[-0.045em]">
+                {item.title}
+              </h2>
+              <p class="mt-6 max-w-md text-lg leading-relaxed text-ink/70">{item.pitch}</p>
+              <a
+                href={item.href}
+                class="mt-8 inline-flex items-center gap-3 border border-ink px-5 py-3 text-sm no-underline transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 active:scale-[0.98]"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {item.cta}
+                <span aria-hidden="true">↗</span>
+              </a>
+              <div class="group mt-10 overflow-hidden border border-ink/15">
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  class="aspect-[1024/615] w-full object-cover object-top grayscale contrast-[1.08] transition-[filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:grayscale-0 group-hover:contrast-100"
+                  width="1024"
+                  height="615"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+          ))
+        }
       </div>
     </section>
 
