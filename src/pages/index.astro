@@ -75,6 +75,16 @@ const products: Product[] = [
     alt: "Formatly - free converters and developer tools",
     cta: "Open formatly.space",
   },
+  {
+    id: "myagents",
+    title: "myagents",
+    href: "https://myagents.center",
+    body: "Catalog of persons, skills, and agents. Own product, live.",
+    pitch: "Search a role, open the page, install the file. Cursor, Claude, Codex, and VS Code.",
+    image: "/images/myagents.png?v=1",
+    alt: "myagents person page for Sam, a senior frontend engineer",
+    cta: "Open myagents.center",
+  },
 ];
 
 const featured = products[0];
@@ -264,42 +274,54 @@ const focus = [
       </div>
     </section>
 
-    <!-- MCPHUB / FORMATLY -->
+    <!-- MCPHUB / FORMATLY / MYAGENTS -->
     <section class="px-5 py-32 md:px-10 md:pt-40 lg:px-12">
       <div class="reveal-group mx-auto grid max-w-[80rem] gap-24 lg:grid-cols-2 lg:gap-16">
         {
-          rest.map((item, i) => (
-            <article
-              id={item.id}
-              class="stagger-child"
-              data-stagger
-              data-delay={String(80 + i * 120)}
-            >
-              <h2 class="text-[clamp(2rem,5vw,3.25rem)] font-medium leading-[0.95] tracking-[-0.045em]">
-                {item.title}
-              </h2>
-              <p class="mt-6 max-w-md text-lg leading-relaxed text-ink/70">{item.pitch}</p>
-              <a
-                href={item.href}
-                class="mt-8 inline-flex items-center gap-3 border border-ink px-5 py-3 text-sm no-underline transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 active:scale-[0.98]"
-                target="_blank"
-                rel="noreferrer"
+          rest.map((item, i) => {
+            const wide = rest.length % 2 === 1 && i === rest.length - 1;
+            return (
+              <article
+                id={item.id}
+                class:list={["stagger-child", wide && "lg:col-span-2"]}
+                data-stagger
+                data-delay={String(80 + i * 120)}
               >
-                {item.cta}
-                <span aria-hidden="true">↗</span>
-              </a>
-              <div class="group mt-10 overflow-hidden border border-ink/15">
-                <img
-                  src={item.image}
-                  alt={item.alt}
-                  class="aspect-[1024/615] w-full object-cover object-top grayscale contrast-[1.08] transition-[filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:grayscale-0 group-hover:contrast-100"
-                  width="1024"
-                  height="615"
-                  loading="lazy"
-                />
-              </div>
-            </article>
-          ))
+                <div class:list={[wide && "lg:grid lg:grid-cols-2 lg:items-start lg:gap-16"]}>
+                  <div>
+                    <h2 class="text-[clamp(2rem,5vw,3.25rem)] font-medium leading-[0.95] tracking-[-0.045em]">
+                      {item.title}
+                    </h2>
+                    <p class="mt-6 max-w-md text-lg leading-relaxed text-ink/70">{item.pitch}</p>
+                    <a
+                      href={item.href}
+                      class="mt-8 inline-flex items-center gap-3 border border-ink px-5 py-3 text-sm no-underline transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 active:scale-[0.98]"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {item.cta}
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                  <div
+                    class:list={[
+                      "group mt-10 overflow-hidden border border-ink/15",
+                      wide && "lg:mt-0",
+                    ]}
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      class="aspect-[1024/615] w-full object-cover object-top grayscale contrast-[1.08] transition-[filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:grayscale-0 group-hover:contrast-100"
+                      width="1024"
+                      height="615"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              </article>
+            );
+          })
         }
       </div>
     </section>
