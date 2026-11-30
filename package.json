@@ -25,5 +25,8 @@
     "overrides": {
       "esbuild": "0.28.0"
     }
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
   }
 }
