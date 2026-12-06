@@ -1,0 +1,135 @@
+---
+import SpectraLayout from "../../layouts/SpectraLayout.astro";
+
+const questions = [
+  {
+    q: "Spectra asks for Photos or Camera access",
+    a: "Photos access lets Spectra browse and save the photographs you choose. Camera access (iPhone and iPad) lets you shoot inside the app. You can change either permission anytime in system Settings. Spectra does not upload your library.",
+  },
+  {
+    q: "I only see some of my photos",
+    a: "If Photos access is set to Limited, Spectra can only show the albums or items you selected. Use Import / Manage in Spectra, or open Settings → Spectra → Photos and choose Full Access or add more photos.",
+  },
+  {
+    q: "Where do my edits live?",
+    a: "Looks and optics are stored locally on your device and remembered per photo. Your originals stay in Photos unless you explicitly save or share an export.",
+  },
+  {
+    q: "How do I compare with the original?",
+    a: "In Studio, hold on the photograph to peek the optics plate / undeveloped look when a film look is applied. Release to return to your current development.",
+  },
+  {
+    q: "Print export failed or Share did nothing",
+    a: "Make sure Spectra can write to Photos if you chose Save to Photos. For Share, pick a destination in the system sheet after the print finishes rendering. Try again with a strong connection if the original is still downloading from iCloud.",
+  },
+  {
+    q: "Camera is unavailable",
+    a: "Camera capture is for iPhone and iPad. On Mac, open a photograph from Library and continue in Studio → Print. If Camera was denied, enable it in Settings → Spectra → Camera.",
+  },
+  {
+    q: "Do you store or see my photos?",
+    a: "No. Processing stays on your device. We do not run a Spectra cloud that receives your files, edits, or activity.",
+    privacy: true,
+  },
+  {
+    q: "How do I start over with a photo?",
+    a: "In Studio, use Undo for recent steps, or reset the look to clear the current development and return toward the original plate.",
+  },
+];
+---
+
+<SpectraLayout
+  title="Support — Spectra Lab"
+  description="Spectra Lab support: help with Camera, Studio, Print, Photos access, and privacy. Contact us anytime."
+>
+  <p class="reveal font-mono text-[12px] tracking-tight text-mute" data-hero>
+    Help desk
+  </p>
+  <h1
+    class="reveal mt-6 max-w-[12ch] text-[clamp(3.25rem,10vw,6.5rem)] font-medium leading-[0.88] tracking-[-0.055em]"
+    data-hero
+    style="transition-delay: 80ms;"
+  >
+    Support
+  </h1>
+  <p
+    class="reveal mt-8 max-w-[36ch] text-lg leading-relaxed text-ink/75 md:text-xl"
+    data-hero
+    style="transition-delay: 160ms;"
+  >
+    Quick answers for Spectra Lab. Still stuck? Write us — we read every message.
+  </p>
+  <p
+    class="reveal mt-6 max-w-2xl leading-relaxed text-ink/70"
+    data-hero
+    style="transition-delay: 240ms;"
+  >
+    Spectra Lab is an on-device film camera, editor, and print studio.
+    We cannot see your photos or sessions, so the best way to help is a short note describing what happened, your device, and the OS version.
+  </p>
+
+  <section class="mt-20 border-t border-ink pt-12 md:mt-28 md:pt-16">
+    <h2 class="text-[clamp(2rem,4vw,3rem)] font-medium tracking-[-0.04em]">Contact</h2>
+    <p class="mt-6 text-ink/70">Email:</p>
+    <a
+      href="mailto:info@ildar.work"
+      class="mt-4 inline-flex border border-ink bg-ink px-6 py-5 text-lg text-paper no-underline transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 active:scale-[0.99]"
+    >
+      info@ildar.work
+    </a>
+    <p class="mt-10 text-ink/80">Please include:</p>
+    <ul class="mt-4 max-w-xl space-y-3 text-ink/75">
+      <li class="border-t border-line pt-3">What you were trying to do (Camera, Studio, Print, Library)</li>
+      <li class="border-t border-line pt-3">Device model and OS version</li>
+      <li class="border-t border-line pt-3">Screenshots if useful</li>
+    </ul>
+  </section>
+
+  <section class="mt-20 md:mt-28">
+    <h2 class="text-[clamp(2rem,4vw,3rem)] font-medium tracking-[-0.04em]">Common questions</h2>
+    <div class="mt-10 border-b border-line">
+      {
+        questions.map((item) => (
+          <details class="group border-t border-line">
+            <summary class="flex cursor-pointer list-none items-baseline justify-between gap-6 py-6 text-lg font-medium tracking-tight marker:content-none [&::-webkit-details-marker]:hidden">
+              <span>{item.q}</span>
+              <span class="font-mono text-sm text-mute group-open:hidden" aria-hidden="true">+</span>
+              <span class="hidden font-mono text-sm text-mute group-open:inline" aria-hidden="true">–</span>
+            </summary>
+            <p class="max-w-2xl pb-6 leading-relaxed text-ink/70">
+              {item.a}
+              {item.privacy && (
+                <>
+                  {" "}
+                  Read the full <a href="/spectra/privacy" class="underline">Privacy Policy</a>.
+                </>
+              )}
+            </p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mt-20 md:mt-28">
+    <h2 class="text-[clamp(2rem,4vw,3rem)] font-medium tracking-[-0.04em]">App Store & feedback</h2>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink/75">
+      Feature ideas and polite bug reports are welcome at the same email.
+      If Spectra helped you make a print you love, a short App Store review helps other film people find the lab.
+    </p>
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <a
+        href="mailto:info@ildar.work"
+        class="inline-flex items-center justify-center gap-3 border border-ink bg-ink px-5 py-3 text-sm text-paper no-underline transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 active:scale-[0.98]"
+      >
+        Email support
+      </a>
+      <a
+        href="/spectra/privacy"
+        class="inline-flex items-center justify-center gap-3 border border-ink px-5 py-3 text-sm no-underline transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 active:scale-[0.98]"
+      >
+        Privacy Policy
+      </a>
+    </div>
+  </section>
+</SpectraLayout>

@@ -1,103 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Privacy Policy — Spectra Lab</title>
-  <meta name="description" content="Spectra Lab Privacy Policy. All photo processing stays on your device. We do not collect, access, or transmit your photos or activity." />
-  <style is:inline>
-    :root {
-      color-scheme: light dark;
-      --bg: #f6f4f1;
-      --fg: #1a1a1a;
-      --muted: #5c5c5c;
-      --rule: rgba(0, 0, 0, 0.12);
-      --card: rgba(255, 255, 255, 0.72);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #121212;
-        --fg: #f2f2f2;
-        --muted: #a8a8a8;
-        --rule: rgba(255, 255, 255, 0.14);
-        --card: rgba(255, 255, 255, 0.04);
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-      background: var(--bg);
-      color: var(--fg);
-      line-height: 1.55;
-    }
-    main {
-      max-width: 42rem;
-      margin: 0 auto;
-      padding: 3rem 1.25rem 4rem;
-    }
-    .kicker {
-      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 0.75rem;
-    }
-    h1 {
-      font-weight: 500;
-      font-size: clamp(2rem, 5vw, 2.75rem);
-      line-height: 1.15;
-      margin: 0 0 0.5rem;
-    }
-    .updated {
-      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin: 0 0 2rem;
-    }
-    .lede {
-      font-size: 1.125rem;
-      margin: 0 0 2rem;
-      padding: 1.1rem 1.2rem;
-      background: var(--card);
-      border: 1px solid var(--rule);
-      border-radius: 14px;
-    }
-    h2 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin: 2rem 0 0.75rem;
-      padding-top: 0.5rem;
-      border-top: 1px solid var(--rule);
-    }
-    p, li { font-size: 1.02rem; }
-    p { margin: 0 0 1rem; }
-    ul { margin: 0 0 1rem; padding-left: 1.2rem; }
-    li { margin: 0.35rem 0; }
-    a { color: inherit; }
-    footer {
-      margin-top: 2.5rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--rule);
-      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <p class="kicker">Spectra Lab</p>
-    <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 6, 2026</p>
+---
+import SpectraLayout from "../../layouts/SpectraLayout.astro";
+---
 
-    <p class="lede">
-      Spectra Lab is designed so that <strong>everything stays on your device</strong>.
-      We do not operate servers that receive your photos, edits, camera activity, usage events, or personal information.
-      We have no remote access to your files or to what you do inside the app.
-    </p>
+<SpectraLayout
+  title="Privacy Policy — Spectra Lab"
+  description="Spectra Lab Privacy Policy. All photo processing stays on your device. We do not collect, access, or transmit your photos or activity."
+  footerNote="All photo processing described in this policy occurs on-device."
+>
+  <p class="reveal font-mono text-[12px] tracking-tight text-mute" data-hero>
+    Spectra Lab
+  </p>
+  <h1
+    class="reveal mt-6 max-w-[12ch] text-[clamp(3.25rem,10vw,6.5rem)] font-medium leading-[0.88] tracking-[-0.055em]"
+    data-hero
+    style="transition-delay: 80ms;"
+  >
+    Privacy Policy
+  </h1>
+  <p
+    class="reveal mt-6 font-mono text-[12px] tracking-tight text-mute"
+    data-hero
+    style="transition-delay: 140ms;"
+  >
+    Last updated: December 6, 2026
+  </p>
+  <p
+    class="reveal mt-10 max-w-2xl text-lg leading-relaxed text-ink/80 md:text-xl"
+    data-hero
+    style="transition-delay: 220ms;"
+  >
+    Spectra Lab is designed so that <strong class="font-medium text-ink">everything stays on your device</strong>.
+    We do not operate servers that receive your photos, edits, camera activity, usage events, or personal information.
+    We have no remote access to your files or to what you do inside the app.
+  </p>
 
+  <div class="article-body mt-16 max-w-[42rem] md:mt-20">
     <h2>1. Who we are</h2>
     <p>
       Spectra Lab (“Spectra”, “the App”) is a film camera, analog photo editor, and print studio for iPhone, iPad, and Mac.
@@ -181,13 +118,9 @@
     <h2>11. Contact</h2>
     <p>
       Questions about this Privacy Policy or Spectra’s privacy practices:
-      <br />
+    </p>
+    <p>
       <a href="mailto:info@ildar.work">info@ildar.work</a>
     </p>
-
-    <footer>
-      © 2026 Spectra Lab. All photo processing described in this policy occurs on-device.
-    </footer>
-  </main>
-</body>
-</html>
+  </div>
+</SpectraLayout>

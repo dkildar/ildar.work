@@ -1,0 +1,149 @@
+---
+import SpectraLayout from "../../layouts/SpectraLayout.astro";
+
+const stations = [
+  {
+    number: "01 · Camera",
+    title: "Shoot with the stock loaded",
+    body: "Live film preview, manual exposure, and pro camera controls. Press the shutter — the frame opens already developed.",
+  },
+  {
+    number: "02 · Studio",
+    title: "Develop it by hand",
+    body: "Choose an emulsion, push or expire the process, add diffusion, halation, falloff, leaks, and shutter drag. Non-destructive. Reversible.",
+  },
+  {
+    number: "03 · Print",
+    title: "Put it on paper",
+    body: "Instant, lab, and gallery formats. Caption and date where the paper calls for it. Save to Photos or Share.",
+  },
+];
+
+const points = [
+  "Curated analog film stocks with their own color, contrast, and grain",
+  "Lab process looks, pro optics, and film artifacts you dial by hand",
+  "Works with your Photos library from day one",
+  "Private by design: processing stays on-device",
+];
+---
+
+<SpectraLayout
+  title="Spectra Lab — Analog Film Camera & Prints"
+  description="Spectra Lab is an analog darkroom for iPhone, iPad, and Mac. Shoot like film, develop by hand, and print — all on your device."
+>
+  <section aria-label="Introduction">
+    <p
+      class="reveal font-mono text-[12px] tracking-tight text-mute"
+      data-hero
+    >
+      Analog darkroom
+    </p>
+    <div class="relative mt-6 overflow-hidden">
+      <p
+        class="reveal-ghost pointer-events-none absolute left-0 top-[-0.08em] z-0 select-none font-medium leading-none tracking-[-0.08em] text-ink/[0.05]"
+        data-hero
+        style="transition-delay: 200ms; font-size: clamp(4.25rem, 13vw, 8.5rem);"
+        aria-hidden="true"
+      >
+        SPECTRA
+      </p>
+      <h1
+        class="reveal relative z-10 max-w-[10ch] text-[clamp(3.25rem,10vw,7rem)] font-medium leading-[0.86] tracking-[-0.055em]"
+        data-hero
+        style="transition-delay: 80ms;"
+      >
+        Spectra Lab
+      </h1>
+    </div>
+      <p
+        class="reveal mt-10 max-w-[34ch] text-lg leading-relaxed text-ink/75 md:mt-12 md:text-xl"
+        data-hero
+        style="transition-delay: 180ms;"
+      >
+        Film camera, hand development, and instant prints — one light path on the device you already carry.
+      </p>
+      <p
+        class="reveal mt-8 max-w-2xl text-lg leading-relaxed text-ink/70"
+        data-hero
+        style="transition-delay: 280ms;"
+      >
+        Shoot photos like film. Develop them by hand with curated stocks, optics, and artifacts.
+        Finish on paper. Everything stays on your device — no account, no uploads, no cloud darkroom watching over your shoulder.
+      </p>
+
+      <div
+        class="reveal mt-12 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+        data-hero
+        style="transition-delay: 380ms;"
+      >
+        <a
+          href="https://apps.apple.com"
+          class="inline-flex items-center justify-center gap-3 border border-ink bg-ink px-5 py-3 text-sm text-paper no-underline transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 active:scale-[0.98]"
+          target="_blank"
+          rel="noreferrer"
+        >
+          View on the App Store
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href="/spectra/support"
+          class="inline-flex items-center justify-center gap-3 border border-ink px-5 py-3 text-sm no-underline transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 active:scale-[0.98]"
+        >
+          Get support
+        </a>
+      </div>
+  </section>
+
+  <section class="mt-24 md:mt-32" aria-label="Workflow">
+    <div class="reveal-line h-px w-full bg-ink" data-hero style="transition-delay: 460ms;"></div>
+    <div class="reveal-group grid md:grid-cols-3">
+      {
+        stations.map((station, i) => (
+          <article
+            class="stagger-child border-b border-line px-0 py-12 md:border-b-0 md:border-r md:px-10 md:py-16 md:last:border-r-0 md:first:pl-0"
+            data-stagger
+            data-delay={String(80 + i * 120)}
+          >
+            <p class="font-mono text-[12px] tracking-tight text-mute">{station.number}</p>
+            <h2 class="mt-5 text-2xl font-medium tracking-tight">{station.title}</h2>
+            <p class="mt-4 max-w-sm text-sm leading-relaxed text-ink/70">{station.body}</p>
+          </article>
+        ))
+      }
+    </div>
+    <div class="h-px w-full bg-ink"></div>
+  </section>
+
+  <section class="mt-28 md:mt-36">
+    <h2 class="reveal max-w-[14ch] text-[clamp(2rem,5vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.04em]">
+      Made for analog minds
+    </h2>
+    <p class="reveal mt-8 max-w-2xl text-lg leading-relaxed text-ink/75">
+      Spectra Lab is for photographers who love the look of film — vintage color, grain, night neon, quiet silver —
+      without needing a scanner, a lab envelope, or another subscription.
+    </p>
+    <ul class="reveal-group mt-12 max-w-3xl">
+      {
+        points.map((point, i) => (
+          <li
+            class="stagger-child border-t border-line py-5 text-ink/80"
+            data-stagger
+            data-delay={String(60 + i * 80)}
+          >
+            {point}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mt-28 border-t border-ink pt-16 md:mt-36 md:pt-20">
+    <h2 class="reveal text-[clamp(2rem,5vw,3.5rem)] font-medium tracking-[-0.04em]">
+      Where it runs
+    </h2>
+    <p class="reveal mt-8 max-w-2xl text-lg leading-relaxed text-ink/75">
+      Optimized for iPhone, iPad, and Mac.
+      Camera capture is available on iPhone and iPad; Mac follows Library → Studio → Print.
+    </p>
+  </section>
+</SpectraLayout>

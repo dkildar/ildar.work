@@ -1,0 +1,144 @@
+---
+const links = [
+  { href: "/spectra/support", label: "Support" },
+  { href: "/spectra/privacy", label: "Privacy" },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const onHome = path === "/spectra";
+---
+
+<header class="pointer-events-none absolute inset-x-0 top-0 z-[60]">
+  <nav
+    class="nav-enter pointer-events-auto mx-auto flex max-w-[80rem] items-start justify-between gap-6 px-5 pt-8 md:px-10 md:pt-10 lg:px-12"
+    data-hero
+    aria-label="Spectra Lab"
+  >
+    <a
+      href="/spectra"
+      class="text-base font-medium tracking-tight no-underline hover:opacity-100"
+      aria-current={onHome ? "page" : undefined}
+    >
+      Spectra Lab
+    </a>
+
+    <div class="flex items-center gap-5 md:gap-8">
+      <ul class="hidden items-center gap-7 md:flex">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-sm text-mute no-underline hover:text-ink hover:opacity-100"
+                aria-current={path === link.href ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <a
+        href="mailto:info@ildar.work"
+        class="hidden text-sm no-underline hover:opacity-100 sm:inline"
+      >
+        Mail
+      </a>
+
+      <button
+        type="button"
+        id="spectra-menu-toggle"
+        class="grid h-10 w-10 place-items-center md:hidden"
+        aria-expanded="false"
+        aria-controls="spectra-mobile-menu"
+        aria-label="Open menu"
+      >
+        <span class="sr-only">Menu</span>
+        <span class="relative block h-3 w-5" aria-hidden="true">
+          <span
+            id="spectra-menu-line-1"
+            class="absolute left-0 top-0 block h-px w-full bg-ink transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]"
+          ></span>
+          <span
+            id="spectra-menu-line-2"
+            class="absolute left-0 top-1.5 block h-px w-full bg-ink transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]"
+          ></span>
+          <span
+            id="spectra-menu-line-3"
+            class="absolute left-0 top-3 block h-px w-full bg-ink transition-opacity duration-300"
+          ></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div
+  id="spectra-mobile-menu"
+  class="fixed inset-0 z-50 hidden bg-paper px-6 pb-10 pt-24 md:hidden"
+  hidden
+>
+  <ul class="flex flex-col gap-1">
+    <li>
+      <a
+        href="/spectra"
+        class="block py-5 text-3xl font-medium tracking-tight no-underline hover:opacity-100"
+        data-spectra-close-menu
+        aria-current={onHome ? "page" : undefined}
+      >
+        Home
+      </a>
+    </li>
+    {
+      links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="block py-5 text-3xl font-medium tracking-tight no-underline hover:opacity-100"
+            data-spectra-close-menu
+            aria-current={path === link.href ? "page" : undefined}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+    <li>
+      <a
+        href="mailto:info@ildar.work"
+        class="block py-5 text-3xl font-medium tracking-tight no-underline hover:opacity-100"
+        data-spectra-close-menu
+      >
+        Mail
+      </a>
+    </li>
+  </ul>
+</div>
+
+<script>
+  const toggle = document.getElementById("spectra-menu-toggle");
+  const menu = document.getElementById("spectra-mobile-menu");
+  const line1 = document.getElementById("spectra-menu-line-1");
+  const line2 = document.getElementById("spectra-menu-line-2");
+  const line3 = document.getElementById("spectra-menu-line-3");
+  const links = document.querySelectorAll("[data-spectra-close-menu]");
+
+  function setOpen(open: boolean) {
+    if (!toggle || !menu || !line1 || !line2 || !line3) return;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menu.hidden = !open;
+    menu.classList.toggle("hidden", !open);
+    document.body.style.overflow = open ? "hidden" : "";
+    line1.style.transform = open ? "translateY(6px) rotate(45deg)" : "";
+    line2.style.transform = open ? "translateY(0) rotate(-45deg)" : "";
+    line3.style.opacity = open ? "0" : "1";
+  }
+
+  toggle?.addEventListener("click", () => {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  links.forEach((link) => link.addEventListener("click", () => setOpen(false)));
+</script>
